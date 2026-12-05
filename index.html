@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today: your life dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="storage-banner" id="storageBanner" hidden>
+    This browser is blocking local storage. Your data will not be saved.
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-text">
+      <p class="dateline" id="dateline">Loading date…</p>
+      <h1 class="greeting">
+        <span id="greetingText">Good morning</span><span class="greeting-name" id="greetingName"></span>
+      </h1>
+      <p class="clock" id="clock" role="timer">--:--:--</p>
+    </div>
+    <div class="masthead-actions">
+      <button class="btn btn-quiet" id="editNameBtn" type="button" aria-label="Change the name shown in the greeting">Set name</button>
+      <button class="btn btn-quiet" id="themeToggle" type="button" aria-label="Switch between light and dark theme">Dark mode</button>
+    </div>
+  </header>
+
+  <main class="board">
+
+    <!-- Focus timer -->
+    <section class="panel panel-timer" aria-labelledby="timerHeading">
+      <h2 class="panel-title" id="timerHeading">Focus timer</h2>
+      <p class="timer-display" id="timerDisplay" aria-live="polite">25:00</p>
+      <p class="timer-note" id="timerNote">Twenty-five minutes on one thing.</p>
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="timerStart" type="button">Start</button>
+        <button class="btn" id="timerReset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <!-- To-do list -->
+    <section class="panel panel-todos" aria-labelledby="todosHeading">
+      <h2 class="panel-title" id="todosHeading">To-dos</h2>
+      <form class="todo-form" id="todoForm">
+        <label class="visually-hidden" for="todoInput">New task</label>
+        <input type="text" id="todoInput" placeholder="What needs doing?" autocomplete="off" maxlength="120">
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <p class="form-error" id="todoError" role="alert" hidden></p>
+
+      <ul class="todo-list" id="todoList"></ul>
+
+      <p class="empty-state" id="todoEmpty" hidden>
+        Nothing here yet. Add the first task above.
+      </p>
+
+      <p class="todo-count" id="todoCount" hidden></p>
+    </section>
+
+    <!-- Quick links -->
+    <section class="panel panel-links" aria-labelledby="linksHeading">
+      <h2 class="panel-title" id="linksHeading">Quick links</h2>
+      <form class="link-form" id="linkForm">
+        <label class="visually-hidden" for="linkName">Website name</label>
+        <input type="text" id="linkName" placeholder="Name (e.g. Gmail)" autocomplete="off" maxlength="40">
+        <label class="visually-hidden" for="linkUrl">Website address</label>
+        <input type="url" id="linkUrl" placeholder="https://…" autocomplete="off" maxlength="200">
+        <button class="btn btn-primary" type="submit">Save link</button>
+      </form>
+      <p class="form-error" id="linkError" role="alert" hidden></p>
+
+      <ul class="link-list" id="linkList"></ul>
+
+      <p class="empty-state" id="linkEmpty" hidden>
+        No links yet. Save the sites you open every day.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <p>All data lives in this browser only, in local storage.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
